@@ -56,8 +56,15 @@ mix phx.server
 ```
 
 ## Local execution
+First-time:
 ```
-# potentially `nvm use 24` or similar
+cd source
+nvm use 24 # or similar
 mix setup
+```
+
+Then:
+```
+cd source
 mix phx.server
 ```
