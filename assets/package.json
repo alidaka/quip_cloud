@@ -1,0 +1,8 @@
+{
+  "name": "quip_cloud_assets",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "d3-cloud": "^1.2.7"
+  }
+}
