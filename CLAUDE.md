@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+All commands must be run from the `source/` subdirectory.
+
 ```bash
+cd source
+
 # Install Elixir dependencies
 mix deps.get
 
@@ -83,4 +87,4 @@ Full-stack Elixir/Phoenix application with Phoenix LiveView for real-time UI.
 
 **Real-time:** Incrementing or adding a phrase broadcasts `{:phrases_updated, phrases}` over `Phoenix.PubSub` on topic `"cloud:<slug>"`. All CloudLive processes subscribed to that topic re-render, which triggers the WordCloud JS hook to re-layout the SVG.
 
-**Word cloud hook:** `assets/js/hooks/word_cloud.js` — reads phrase data from `data-phrases` attribute (JSON), uses d3-cloud for layout, renders an SVG. Phrase clicks push `"increment"` events back to the LiveView.
+**Word cloud hook:** `source/assets/js/hooks/word_cloud.js` — reads phrase data from `data-phrases` attribute (JSON), uses d3-cloud for layout, renders an SVG. Phrase clicks push `"increment"` events back to the LiveView.
