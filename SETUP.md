@@ -1,4 +1,10 @@
 # Setup
+## Overview
+* Create cheap, persistent postgres (unmanaged on Fly)
+* Create app with Claude
+* Fly app deployment
+* Github Action for auto-deployment
+
 ## Sprite
 Create Fly Sprite:
 `sprite create quip-dev`
