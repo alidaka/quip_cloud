@@ -7,6 +7,9 @@ defmodule QuipCloud.Application do
 
   @impl true
   def start(_type, _args) do
+    OpentelemetryPhoenix.setup(adapter: :bandit)
+    OpentelemetryEcto.setup([:quip_cloud, :repo])
+
     children = [
       QuipCloudWeb.Telemetry,
       QuipCloud.Repo,

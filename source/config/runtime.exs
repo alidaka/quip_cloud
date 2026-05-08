@@ -1,5 +1,20 @@
 import Config
 
+# OpenTelemetry — exports to Honeycomb when HONEYCOMB_API_KEY is set
+if honeycomb_key = System.get_env("HONEYCOMB_API_KEY") do
+  config :opentelemetry,
+    resource: [service: [name: System.get_env("OTEL_SERVICE_NAME", "quip_cloud")]],
+    span_processor: :batch,
+    traces_exporter: :otlp
+
+  config :opentelemetry_exporter,
+    otlp_protocol: :http_protobuf,
+    otlp_endpoint: "https://api.honeycomb.io",
+    otlp_headers: [{"x-honeycomb-team", honeycomb_key}]
+else
+  config :opentelemetry, traces_exporter: :none
+end
+
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
 # system starts, so it is typically used to load production configuration
