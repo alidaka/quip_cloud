@@ -12,7 +12,7 @@ if honeycomb_key = System.get_env("HONEYCOMB_API_KEY") do
     otlp_endpoint: "https://api.honeycomb.io",
     otlp_headers: [{"x-honeycomb-team", honeycomb_key}]
 else
-  config :opentelemetry, traces_exporter: :none
+  config :opentelemetry, traces_exporter: {:otel_exporter_stdout, []}
 end
 
 # config/runtime.exs is executed for all environments, including
