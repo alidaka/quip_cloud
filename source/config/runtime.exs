@@ -3,7 +3,7 @@ import Config
 # OpenTelemetry — exports to Honeycomb when HONEYCOMB_API_KEY is set
 if honeycomb_key = System.get_env("HONEYCOMB_API_KEY") do
   config :opentelemetry,
-    resource: [service: [name: System.get_env("OTEL_SERVICE_NAME", "quip_cloud")]],
+    resource: [service: [name: "quip_cloud"]],
     span_processor: :batch,
     traces_exporter: :otlp
 
